@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from './ArticleCard.astro';
+import { HUBS } from '../site.config.mjs';
+const { hub } = Astro.props;
+const info = HUBS[hub];
+const items = (await getCollection('articles')).filter((a) => a.data.hub === hub && !a.data.draft).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={info.title} description={info.description}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › {info.title}</nav>
+  <h1>{info.title}</h1>
+  <p class="lead">{info.description}</p>
+  <div class="grid">{items.map((e) => <ArticleCard entry={e} />)}</div>
+</Base>

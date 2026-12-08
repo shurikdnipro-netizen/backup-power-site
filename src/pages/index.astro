@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { SITE, HUBS } from '../site.config.mjs';
+const all = (await getCollection('articles')).filter((a) => !a.data.draft).sort((a, b) => a.data.order - b.data.order);
+const featured = ['what-size-power-station-do-i-need', 'best-power-station-for-home-backup', 'ecoflow-vs-jackery-vs-anker-solix']
+  .map((s) => all.find((a) => a.data.slug === s)).filter(Boolean);
+---
+<Base title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <h1>Keep the lights, fridge and Wi-Fi on when the grid goes down</h1>
+    <p class="lead">{SITE.description} Every number links to its source.</p>
+    <a class="btn" href="/what-size-power-station-do-i-need/">Find the size you need →</a>
+  </section>
+  <h2>Start here</h2>
+  <div class="grid">{featured.map((e) => <ArticleCard entry={e} />)}</div>
+  {Object.entries(HUBS).map(([slug, h]) => (
+    <section class="hub-block">
+      <h2><a href={`/${slug}/`}>{h.title}</a></h2>
+      <div class="grid">{all.filter((a) => a.data.hub === slug).map((e) => <ArticleCard entry={e} />)}</div>
+    </section>
+  ))}
+</Base>

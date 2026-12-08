@@ -1,0 +1,11 @@
+{
+  "_readme": "One entry per product. Paste the tracking link from the affiliate network into 'url'. Until then the button links to the brand page.",
+  "ecoflow-delta-3-plus":   { "name": "EcoFlow DELTA 3 Plus",       "brand": "EcoFlow",     "program": "EcoFlow (CJ / Awin / Impact)", "url": "", "fallback": "https://us.ecoflow.com/" },
+  "ecoflow-delta-pro-3":    { "name": "EcoFlow DELTA Pro 3",        "brand": "EcoFlow",     "program": "EcoFlow (CJ / Awin / Impact)", "url": "", "fallback": "https://us.ecoflow.com/" },
+  "jackery-explorer-1000-v2": { "name": "Jackery Explorer 1000 v2", "brand": "Jackery",     "program": "Jackery (Impact / Awin / CJ / AvantLink)", "url": "", "fallback": "https://www.jackery.com/" },
+  "jackery-explorer-2000-v2": { "name": "Jackery Explorer 2000 v2", "brand": "Jackery",     "program": "Jackery (Impact / Awin / CJ / AvantLink)", "url": "", "fallback": "https://www.jackery.com/" },
+  "anker-solix-c1000-gen2": { "name": "Anker SOLIX C1000 Gen 2",    "brand": "Anker SOLIX", "program": "Anker SOLIX (Rakuten / Impact)", "url": "", "fallback": "https://www.ankersolix.com/" },
+  "anker-solix-f3800":      { "name": "Anker SOLIX F3800",          "brand": "Anker SOLIX", "program": "Anker SOLIX (Rakuten / Impact)", "url": "", "fallback": "https://www.ankersolix.com/" },
+  "bluetti-elite-30-v2":    { "name": "Bluetti Elite 30 V2",        "brand": "Bluetti",     "program": "Bluetti (apply) or Amazon", "url": "", "fallback": "https://www.bluettipower.com/" },
+  "bluetti-pioneer-na":     { "name": "Bluetti Pioneer Na",         "brand": "Bluetti",     "program": "Bluetti (apply) or Amazon", "url": "", "fallback": "https://www.bluettipower.com/" }
+}

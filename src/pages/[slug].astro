@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Calculator from '../components/Calculator.astro';
+import { SITE, HUBS } from '../site.config.mjs';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articles')).filter((a) => !a.data.draft);
+  return all.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const hub = HUBS[d.hub];
+const related = all.filter((a) => a.data.hub === d.hub && a.id !== entry.id).slice(0, 3);
+const checked = d.last_checked.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const hasCalc = String(d.page_type || '').includes('calculator') && d.slug === 'what-size-power-station-do-i-need';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.meta_description,
+  dateModified: d.last_checked.toISOString(),
+  author: { '@type': 'Organization', name: SITE.author },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: new URL(`/${d.slug}/`, Astro.site).toString(),
+};
+---
+<Base title={d.title} description={d.meta_description} type="article" jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/${d.hub}/`}>{hub.title}</a></nav>
+  <p class="meta">Last checked {checked} · By {SITE.author}</p>
+  <p class="disclosure">Some links on this page are affiliate links: if you buy, we may earn a commission at no cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>
+  <article class="prose">
+    <Content />
+  </article>
+  {hasCalc && <Calculator />}
+  {related.length > 0 && (
+    <section class="related">
+      <h2>More in {hub.title}</h2>
+      <div class="grid">{related.map((r) => <ArticleCard entry={r} />)}</div>
+    </section>
+  )}
+</Base>

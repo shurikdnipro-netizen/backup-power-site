@@ -1,0 +1,86 @@
+---
+import affiliates from '../data/affiliates.json';
+const links = Object.fromEntries(
+  Object.entries(affiliates).filter(([k]) => !k.startsWith('_')).map(([k, v]: any) => [k, { name: v.name, href: v.url || v.fallback }])
+);
+---
+<section id="calculator" class="calc" aria-labelledby="calc-title">
+  <h2 id="calc-title">Power station size calculator</h2>
+  <p class="small">Tick what you want to run, adjust watts and hours if you know them, and see the capacity you need. Defaults are typical values from this guide; your own watt-meter readings are better.</p>
+  <table class="calc-table">
+    <thead><tr><th>Use</th><th>Device</th><th>Avg watts</th><th>Hours / day</th></tr></thead>
+    <tbody id="calc-rows"></tbody>
+  </table>
+  <div class="calc-opts">
+    <label>Days of backup <input id="calc-days" type="number" min="0.5" step="0.5" value="1" /></label>
+    <label>Solar panels (W, optional) <input id="calc-solar" type="number" min="0" step="50" value="0" /></label>
+    <label class="chk"><input id="calc-240" type="checkbox" /> I need 240 V (well pump, some large appliances)</label>
+  </div>
+  <div id="calc-result" class="calc-result" aria-live="polite"></div>
+  <p class="small">Math: capacity = Σ(watts × hours) × days ÷ 0.85, minus solar (watts × 4 sun-hours × 0.75 per day). Output = everything that can run at once × 1.2. Surge = biggest motor start.</p>
+</section>
+<script is:inline define:vars={{ links }}>
+(function () {
+  const devices = [
+    { id: 'fridge', name: 'Refrigerator (newer, Energy Star)', avg: 70, draw: 150, surge: 1200, hours: 24, on: true },
+    { id: 'fridge-old', name: 'Refrigerator (older)', avg: 167, draw: 400, surge: 1500, hours: 24, on: false },
+    { id: 'router', name: 'Wi-Fi router + modem', avg: 20, draw: 20, surge: 0, hours: 24, on: true },
+    { id: 'lights', name: 'LED lights (4 bulbs)', avg: 40, draw: 40, surge: 0, hours: 6, on: true },
+    { id: 'phones', name: 'Phone charging (4 phones)', avg: 40, draw: 40, surge: 0, hours: 2, on: true },
+    { id: 'laptop', name: 'Laptop', avg: 55, draw: 55, surge: 0, hours: 6, on: false },
+    { id: 'cpap', name: 'CPAP (measure yours; 65 W is worst case for AirSense 11)', avg: 40, draw: 65, surge: 0, hours: 8, on: false },
+    { id: 'sump', name: 'Sump pump 1/3 hp (hours = pump-on time)', avg: 800, draw: 800, surge: 2400, hours: 2, on: false },
+    { id: 'custom', name: 'Other device', avg: 0, draw: 0, surge: 0, hours: 0, on: false, custom: true },
+  ];
+  const mount = document.getElementById('calculator-mount');
+  const section = document.getElementById('calculator');
+  if (mount && section) mount.replaceWith(section);
+  const tbody = document.getElementById('calc-rows');
+  devices.forEach((d) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="checkbox" ' + (d.on ? 'checked' : '') + ' data-k="on" aria-label="Use"></td>' +
+      '<td>' + (d.custom ? '<input type="text" data-k="name" placeholder="Other device" aria-label="Device name">' : d.name) + '</td>' +
+      '<td><input type="number" min="0" step="5" value="' + d.avg + '" data-k="avg" aria-label="Average watts"></td>' +
+      '<td><input type="number" min="0" max="24" step="0.5" value="' + d.hours + '" data-k="hours" aria-label="Hours per day"></td>';
+    tr.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => {
+      const k = inp.dataset.k;
+      if (k === 'on') d.on = inp.checked;
+      else if (k === 'name') d.name = inp.value;
+      else { d[k] = parseFloat(inp.value) || 0; if (k === 'avg' && d.custom) d.draw = d[k]; }
+      calc();
+    }));
+    tbody.appendChild(tr);
+  });
+  ['calc-days', 'calc-solar', 'calc-240'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const a = (id) => '<a class="aff" href="' + links[id].href + '" rel="sponsored nofollow noopener" target="_blank">' + links[id].name + ' <span class="aff-cta">Check price</span></a>';
+  function calc() {
+    const days = parseFloat(document.getElementById('calc-days').value) || 1;
+    const solar = parseFloat(document.getElementById('calc-solar').value) || 0;
+    const need240 = document.getElementById('calc-240').checked;
+    const on = devices.filter((d) => d.on && d.avg > 0 && d.hours > 0);
+    const daily = on.reduce((s, d) => s + d.avg * d.hours, 0);
+    const solarDaily = solar * 4 * 0.75;
+    const capacity = Math.max(0, (daily * days) / 0.85 - solarDaily * days);
+    const output = on.reduce((s, d) => s + d.draw, 0) * 1.2;
+    const surge = Math.max(0, ...on.map((d) => d.surge));
+    let picks, cls;
+    if (need240 || capacity > 4096) { cls = need240 && capacity <= 4096 ? '4 kWh class with 240 V output' : 'Large expandable system (4 kWh+ with extra batteries) or a home battery'; picks = ['ecoflow-delta-pro-3', 'anker-solix-f3800']; }
+    else if (capacity > 2042) { cls = '4 kWh class'; picks = ['anker-solix-f3800', 'ecoflow-delta-pro-3']; }
+    else if (capacity > 1024) { cls = '2 kWh class'; picks = ['jackery-explorer-2000-v2', 'ecoflow-delta-3-plus']; }
+    else { cls = '1 kWh class'; picks = ['anker-solix-c1000-gen2', 'ecoflow-delta-3-plus']; }
+    const res = document.getElementById('calc-result');
+    if (!on.length) { res.innerHTML = '<p>Tick at least one device.</p>'; return; }
+    res.innerHTML =
+      '<div class="calc-nums">' +
+      '<div><span>' + fmt(capacity) + ' Wh</span>capacity you need</div>' +
+      '<div><span>' + fmt(output) + ' W</span>continuous output</div>' +
+      '<div><span>' + (surge ? fmt(surge) + ' W' : '—') + '</span>surge for motors</div></div>' +
+      '<p><strong>Recommended size:</strong> ' + cls + '.</p>' +
+      '<p>Models that fit: ' + picks.map(a).join(' ') + '</p>' +
+      (capacity > 4096 ? '<p class="small">That much energy usually means an expandable system, a generator, or a home battery. See <a href="/whole-home-battery-backup-cost/">whole-home backup cost</a>.</p>' : '');
+  }
+  calc();
+})();
+</script>

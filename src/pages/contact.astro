@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Page title="Contact" description={`Contact ${SITE.name}.`}>
+  {SITE.contactEmail
+    ? <p>Email us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. We read every message and fix mistakes fast.</p>
+    : <p>Contact email coming soon.</p>}
+</Page>
