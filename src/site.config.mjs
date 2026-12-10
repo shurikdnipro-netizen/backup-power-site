@@ -1,10 +1,10 @@
 // Change these once the name and domain are chosen.
 export const SITE = {
-  name: 'OutageReady',            // working name, not final
-  url: 'https://example.com',     // set to the real domain before launch
+  name: 'HomePowerPrep',
+  url: 'https://homepowerprep.com',
   tagline: 'Honest numbers for home backup power',
   description: 'Sizing guides, runtime math and comparisons for portable power stations, generators and home batteries.',
-  author: 'The OutageReady team', // replace with a real author name and bio
+  author: 'The HomePowerPrep team', // replace with a real author name and bio
   contactEmail: '',               // e.g. hello@yourdomain.com
 };
 
