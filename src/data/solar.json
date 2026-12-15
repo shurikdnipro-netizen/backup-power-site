@@ -1,0 +1,18 @@
+{
+  "_readme": "Solar input limits (stations) and panel electrical specs used by /solar-panel-compatibility-calculator/. Every figure has a source URL. null = not published / not found; the tool then says to check the manual.",
+  "stations": [
+    {"id": "jackery-explorer-1000-v2", "name": "Jackery Explorer 1000 v2", "connector": "DC8020", "vmin": 12, "vmax": 60, "amax": 10.5, "wmax": 400, "note": "Two DC8020 inputs; 10.5 A each at 16–60 V (8 A at 12–16 V).", "src": "https://www.jackery.com/products/jackery-explorer-1000-v2"},
+    {"id": "ecoflow-delta-3-plus", "name": "EcoFlow DELTA 3 Plus", "connector": "XT60", "vmin": 11, "vmax": 60, "amax": null, "wmax": 500, "note": "Two solar inputs, 500 W combined.", "src": "https://www.storagereview.com/review/ecoflow-delta-3-plus-review"},
+    {"id": "anker-solix-c1000-gen2", "name": "Anker SOLIX C1000 Gen 2", "connector": "XT60", "vmin": 11, "vmax": 60, "amax": 14.5, "wmax": 600, "note": "8.2 A max at 11–28 V, 14.5 A at 29–60 V.", "lowV": 28, "lowA": 8.2, "src": "https://www.ankersolix.com/c1000-gen2"},
+    {"id": "bluetti-ac180", "name": "Bluetti AC180", "connector": null, "vmin": 12, "vmax": 60, "amax": 10, "wmax": 500, "note": "", "src": "https://www.storagereview.com/review/bluetti-ac180-portable-power-station-review"},
+    {"id": "bluetti-elite-200-v2", "name": "Bluetti Elite 200 V2", "connector": null, "vmin": 12, "vmax": 60, "amax": null, "wmax": 1000, "note": "", "src": "https://www.storagereview.com/review/portable-power-meets-lab-grade-reliability-bluetti-elite-200-v2-review"},
+    {"id": "jackery-explorer-5000-plus", "name": "Jackery Explorer 5000 Plus (low-voltage input)", "connector": null, "vmin": 16, "vmax": 60, "amax": 10.5, "wmax": null, "note": "Low-PV input 16–60 V, 10.5 A. A separate high-PV input takes 135–450 V at 15 A for rooftop-style strings.", "src": "https://jackery.com/products/jackery-explorer-5000-plus"}
+  ],
+  "panels": [
+    {"id": "renogy-100-rigid", "name": "Renogy 100W 12V rigid (mono)", "w": 100, "voc": 24.3, "vmp": 20.3, "imp": 4.93, "isc": 5.39, "connector": "MC4", "src": "https://renogy.com/renogy-100-watt-12-volt-monocrystalline-solar-panel/"},
+    {"id": "bougerv-200-portable", "name": "BougeRV 200W portable", "w": 200, "voc": 21, "vmp": 18, "imp": 11.2, "isc": 12.22, "connector": "XT60 / DC7909 / DC5521", "src": "https://www.bougerv.com/products/200w-portable-solar-panel"},
+    {"id": "jackery-solarsaga-200", "name": "Jackery SolarSaga 200W", "w": 200, "voc": 25, "vmp": 20.2, "imp": 10.3, "isc": null, "connector": "DC8020", "src": "https://www.jackery.com/blogs/jackery-faqs/solarsaga-200w-js-200d-basic-information"},
+    {"id": "ecoflow-220-bifacial", "name": "EcoFlow NextGen 220W bifacial", "w": 220, "voc": 21.5, "vmp": 18.4, "imp": 11.9, "isc": 12.4, "connector": "MC4 (XT60 cable included)", "src": "https://us.ecoflow.com/collections/accessories/products/nextgen-220w-bifacial-portable-solar-panel"},
+    {"id": "anker-ps200", "name": "Anker SOLIX PS200 (200W)", "w": 200, "voc": 57.6, "vmp": 48, "imp": 4.17, "isc": null, "connector": "XT60", "src": "https://us.anker.com/products/a24321a1"}
+  ]
+}
