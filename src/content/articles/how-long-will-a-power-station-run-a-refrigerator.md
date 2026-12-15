@@ -1,17 +1,17 @@
 ---
-title: "How Long Will a Power Station Run a Refrigerator? (Runtime Table for 1, 2 and 4 kWh)"
+title: "How Long Will a Power Station Run a Refrigerator? What Size You Need (1, 2 and 4 kWh Table)"
 slug: how-long-will-a-power-station-run-a-refrigerator
 target_keyword: how long will a power station run a refrigerator
-secondary_keywords: [power station for refrigerator, can a 1000w power station run a fridge, refrigerator runtime battery]
-meta_description: "A 1,000 Wh power station runs a modern fridge about 10–17 hours; a 2,000 Wh unit about 1 day. See the runtime table, the math, and how to stretch it."
+secondary_keywords: [what size generator to run a refrigerator, what size power station to run a refrigerator, power station for refrigerator, can a 1000w power station run a fridge]
+meta_description: "A 1,000 Wh power station runs a modern fridge about 10–17 hours; 2,000 Wh about a day. What size power station or generator a refrigerator needs, with a runtime table."
 page_type: informational + calculator
 affiliate_links: [anker-solix-c1000-gen2, ecoflow-delta-3-plus, jackery-explorer-2000-v2, ecoflow-delta-pro-3, anker-solix-f3800]
 hub: sizing
 order: 2
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 ---
 
-# How Long Will a Power Station Run a Refrigerator?
+# How Long Will a Power Station Run a Refrigerator, and What Size Do You Need?
 
 **Short answer:** a 1,000 Wh power station runs a modern Energy Star refrigerator for roughly **10–17 hours**. A 2,000 Wh unit runs it for about **1 day**, and a 4,000 Wh unit for **2–3 days**. An older fridge that uses around 4 kWh a day cuts those times by more than half.
 
@@ -58,7 +58,7 @@ So for a normal kitchen fridge, startup is rarely the problem. Capacity is.
 5. **Pre-chill.** Before a storm, set the fridge colder and fill empty space with water bottles.
 6. **Add solar.** 400 W of panels can put back roughly 1.2–1.5 kWh on a sunny day, which is close to a full day of a modern fridge.
 
-## Which size should you buy?
+## What size power station or generator do you need for a refrigerator?
 
 - **Short outages (a few hours), small budget:** a 1 kWh unit covers the fridge through a typical outage. Our pick: {{aff:anker-solix-c1000-gen2}}.
 - **Overnight to a full day:** 2 kWh. Our pick: {{aff:jackery-explorer-2000-v2}}.
