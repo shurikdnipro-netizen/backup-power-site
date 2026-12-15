@@ -74,6 +74,8 @@ With a manufacturer home panel or a transfer switch, these can power selected ci
 
 Buy: {{aff:ecoflow-delta-pro-3}} · {{aff:anker-solix-f3800}}
 
+Our picks for these systems, with specs and real-world runtimes: [best whole house battery backup](/best-whole-house-battery-backup/).
+
 ## Which should you choose?
 
 | Your situation | Best fit |
