@@ -1,19 +1,21 @@
 ---
-title: "Power Station vs Gas Generator for Home Backup: Real 5-Year Cost (2026)"
+title: "Battery Generator vs Gas Generator for Home Backup: Real 5-Year Cost (2026)"
 slug: power-station-vs-gas-generator
-target_keyword: power station vs generator
-secondary_keywords: [solar generator vs gas generator, portable power station vs generator cost, battery generator vs gas generator for home]
-meta_description: "A gas inverter generator delivers more energy per dollar in long outages; a power station is safer, silent and maintenance-free. Here's the 5-year cost math."
+target_keyword: battery generator vs gas generator
+secondary_keywords: [power station vs generator, solar generator vs gas generator, portable power station vs generator cost]
+meta_description: "Battery generator (power station) or gas generator? Gas gives more energy per dollar in long outages; a battery generator is safe indoors, silent and maintenance-free. The 5-year math."
 page_type: comparison
 affiliate_links: [jackery-explorer-2000-v2, ecoflow-delta-pro-3, anker-solix-c1000-gen2]
 hub: home-backup
 order: 3
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 ---
 
-# Power Station vs Gas Generator: Which Is Better for Home Backup?
+# Battery Generator vs Gas Generator: Which Is Better for Home Backup?
 
 **Short answer:** for outages of a few hours to a day, and for anyone in an apartment or worried about safety, a **power station** wins: it runs indoors, makes no noise and needs no maintenance. For multi-day outages where you need a lot of energy, a **gas inverter generator** delivers far more kWh per dollar. Many prepared households end up with both: the generator runs a few hours a day outside and recharges the power station, which powers things quietly overnight.
+
+In this guide, **battery generator**, **solar generator** and **portable power station** mean the same thing: a rechargeable battery with an inverter and no engine.
 
 ## Side-by-side
 

@@ -1,19 +1,21 @@
 ---
-title: "What Size Power Station Do I Need for Home Backup? (Simple Math + Calculator)"
+title: "What Size Power Station or Solar Generator Do I Need? (Simple Math + Calculator)"
 slug: what-size-power-station-do-i-need
 target_keyword: what size power station do i need
-secondary_keywords: [power station size calculator, how many watt hours do i need, power station for home backup size]
-meta_description: "Add up your watts, multiply by hours, divide by 0.85. Here's how to size a power station for outages, with worked examples for 1, 2 and 4 kWh units."
+secondary_keywords: [what size solar generator do i need, power station size calculator, how many watt hours do i need, what size battery backup do i need for my house]
+meta_description: "What size power station or solar generator do you need? Add up watts × hours, divide by 0.85. Worked examples for 1, 2 and 4 kWh units, plus a calculator."
 page_type: pillar + calculator
 affiliate_links: [ecoflow-delta-3-plus, anker-solix-c1000-gen2, jackery-explorer-2000-v2, ecoflow-delta-pro-3]
 hub: sizing
 order: 1
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 ---
 
-# What Size Power Station Do I Need for Home Backup?
+# What Size Power Station or Solar Generator Do I Need?
 
 **Short answer:** add up the watt-hours (Wh) your devices use during an outage, then divide by 0.85. That last step covers the energy a power station loses converting battery power to household AC. Most households that want to keep a fridge, internet and lights running for a day need about **2,000 Wh**. A CPAP and phones for one night fit in **1,000 Wh**. Running a well pump or anything on 240 V needs a **4,000 Wh+ unit with a 240 V outlet**.
+
+The same math works for anything sold as a **solar generator** or **battery generator**: they are power stations under another name.
 
 > **[CALCULATOR EMBED]** Interactive version: pick your devices, hours and outage length, and the calculator recommends a capacity and output. (Build spec at the end of this article.)
 

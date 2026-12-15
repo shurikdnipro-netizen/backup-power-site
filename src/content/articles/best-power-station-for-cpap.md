@@ -1,24 +1,26 @@
 ---
-title: "Best Power Station for CPAP During Power Outages (2026): How Many Nights You'll Get"
+title: "Best CPAP Battery Backup for Power Outages (2026): Power Stations Ranked by Nights of Runtime"
 slug: best-power-station-for-cpap
-target_keyword: best power station for cpap
-secondary_keywords: [cpap battery backup power outage, how long will a power station run a cpap, cpap power station]
-meta_description: "A 1,000 Wh power station runs most CPAPs for 2–5 nights. Here's how to measure your machine, why a DC cable doubles runtime, and which units to buy."
+target_keyword: cpap battery backup
+secondary_keywords: [best power station for cpap, best battery for cpap, cpap battery backup power outage, how long will a power station run a cpap]
+meta_description: "The best CPAP battery backup for outages: a 1,000 Wh power station runs most CPAPs 2–5 nights. How to measure your machine, why DC doubles runtime, and what to buy."
 page_type: money page (buying guide)
 affiliate_links: [anker-solix-c1000-gen2, ecoflow-delta-3-plus, bluetti-elite-30-v2, jackery-explorer-2000-v2]
 hub: reviews
 order: 4
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 medical_note: Requires review by a respiratory therapist or physician before publishing (YMYL).
 ---
 
-# Best Power Station for CPAP During Power Outages
+# Best CPAP Battery Backup for Power Outages (2026)
 
 **Short answer:** a 1,000 Wh power station runs most CPAP machines for **2–5 nights**, depending on whether you use the heated humidifier. For one night, a 300 Wh unit can be enough. The single biggest upgrade is powering the CPAP through a **DC converter instead of the AC outlet**, which can roughly double runtime ([The CPAP Shop](https://www.thecpapshop.com/blog/the-airsense-11-power-guide/)).
 
+A dedicated CPAP battery runs only your machine. A **portable power station** works as a CPAP battery backup too, and it also keeps your phone, router and a lamp going, which is why we recommend one for outages.
+
 > **Medical note:** this guide is about power, not therapy. Talk to your doctor or equipment supplier about outage plans, and tell your utility you depend on a medical device. Many utilities keep a list of customers who need priority notification.
 
-## Our picks
+## Our picks: best CPAP battery backups
 
 | Pick | Model | Capacity | Output | Why | Price (checked Dec 2026) |
 | --- | --- | --- | --- | --- | --- |

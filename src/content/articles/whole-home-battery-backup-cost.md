@@ -1,18 +1,18 @@
 ---
-title: "Whole-Home Battery Backup Cost in 2026: Powerwall vs Standby Generator vs Portable Systems"
+title: "Home Battery Backup Cost in 2026: Tesla Powerwall vs Standby Generator vs Portable Systems"
 slug: whole-home-battery-backup-cost
-target_keyword: whole home battery backup cost
-secondary_keywords: [home battery backup cost 2026, powerwall 3 cost, standby generator cost, battery tax credit 2026]
+target_keyword: home battery backup cost
+secondary_keywords: [whole home battery backup cost, tesla powerwall cost, powerwall 3 cost, standby generator cost, battery tax credit 2026]
 meta_description: "A 13.5 kWh home battery averages about $15,600 installed before incentives; a whole-house standby generator runs $8,000–16,000. The federal battery tax credit ended for 2026 installs."
 page_type: cost guide
 affiliate_links: [ecoflow-delta-pro-3, anker-solix-f3800]
 lead_gen_slot: solar/battery installer quotes (EnergySage or similar, to be chosen)
 hub: home-backup
 order: 7
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 ---
 
-# Whole-Home Battery Backup Cost in 2026
+# Home Battery Backup Cost in 2026: Tesla Powerwall, Generator or Portable?
 
 **Short answer:** a typical home battery (13.5 kWh, the size of a Tesla Powerwall) costs about **$15,600 installed before incentives** in 2026 ([EnergySage](https://www.energysage.com/energy-storage/how-much-do-batteries-cost)). A whole-house **standby generator** costs **$8,000–16,000 installed** ([Bluetti cost guide](https://www.bluettipower.com/blogs/power-solution/generac-generator-cost)). An **expandable portable system** that powers your main circuits through a home panel starts around **$3,700** for 4 kWh. And one big change for 2026: the **30% federal tax credit for homeowner-bought batteries is gone** for systems installed after December 31, 2025.
 
@@ -27,7 +27,7 @@ last_checked: 2026-12-08
 
 Portable prices: [OutdoorGearLab](https://www.outdoorgearlab.com/reviews/camping-and-hiking/power-station/ecoflow-delta-pro-3), [TechRadar](https://www.techradar.com/best/portable-power-stations).
 
-## Home batteries: what drives the price
+## Tesla Powerwall and other home batteries: what drives the price
 
 EnergySage's data from the first half of 2026 shows a huge spread in **price per kWh of storage**:
 

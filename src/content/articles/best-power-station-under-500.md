@@ -1,8 +1,8 @@
 ---
-title: "Best Power Station Under $500 for Home Backup (2026): What You Really Get"
+title: "Best Cheap Portable Power Station Under $500 (2026): What You Really Get"
 slug: best-power-station-under-500
 target_keyword: best power station under 500
-secondary_keywords: [cheap power station for power outage, budget portable power station, best power station under $500 for home, affordable solar generator]
+secondary_keywords: [best cheap portable power station, best budget solar generator, cheap power station for power outage, best power station under $500 for home]
 meta_description: "Under $500 you can get a full 1 kWh LiFePO4 power station on sale, enough for a fridge for most of a day. Our budget picks, what they run, and the deals to wait for."
 page_type: money page (best-of, budget)
 affiliate_links: [jackery-explorer-1000-v2, anker-solix-c1000-gen2, ecoflow-river-3-plus, bluetti-elite-30-v2]
@@ -11,7 +11,7 @@ order: 17
 last_checked: 2026-12-15
 ---
 
-# Best Power Station Under $500 for Home Backup
+# Best Cheap Portable Power Station Under $500
 
 **Short answer:** with $500 the smart move is to **wait for a sale on a 1 kWh LiFePO4 station** rather than buy a small one at full price. The **Jackery Explorer 1000 v2** has repeatedly dropped to **$399–$449** (Amazon, Best Buy), and the **Anker SOLIX C1000 Gen 2** sells for about **$550** on sale, just over budget but the better unit. Either keeps a fridge, router, lights and phones going for most of a day. If you only need to keep a **CPAP, router or phones** alive, a ~300 Wh unit like the **EcoFlow RIVER 3 Plus** or **Bluetti Elite 30 V2** costs **$200–$300**.
 

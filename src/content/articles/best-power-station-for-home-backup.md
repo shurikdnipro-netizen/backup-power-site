@@ -1,20 +1,22 @@
 ---
-title: "Best Power Station for Home Backup (2026): 6 Picks by Outage Type"
+title: "Best Portable Power Station for Home Backup (2026): 6 Solar Generator Picks by Outage Type"
 slug: best-power-station-for-home-backup
-target_keyword: best power station for home backup
-secondary_keywords: [best portable power station for home, best solar generator for home backup 2026, best battery backup for power outage]
-meta_description: "Our picks for 2026: Anker SOLIX C1000 Gen 2 (budget), Jackery 2000 v2 (essentials), EcoFlow DELTA Pro 3 (multi-day, 240 V) and more, with measured usable capacity."
+target_keyword: best portable power station for home backup
+secondary_keywords: [best portable power station, best solar generator for home backup, best battery generator for home, best battery backup for power outage]
+meta_description: "The best portable power stations (solar generators) for home backup in 2026, from a $550 1 kWh unit to 4 kWh with 240 V, with measured usable capacity."
 page_type: money page (best-of)
 affiliate_links: [anker-solix-c1000-gen2, ecoflow-delta-3-plus, jackery-explorer-2000-v2, ecoflow-delta-pro-3, anker-solix-f3800, bluetti-pioneer-na]
 hub: reviews
 order: 10
-last_checked: 2026-12-08
+last_checked: 2026-12-15
 update_cadence: monthly prices; full review each spring (before hurricane season)
 ---
 
-# Best Power Station for Home Backup (2026)
+# Best Portable Power Station (Solar Generator) for Home Backup in 2026
 
 **Short answer:** for most homes, the **Jackery Explorer 2000 v2** is the best balance: about 1,700 Wh usable in independent testing, 2,200 W output, and light enough to carry at 39 lb. On a budget, the **Anker SOLIX C1000 Gen 2** gives 1 kWh with 2,000 W output and recharges in under an hour. For multi-day outages or 240 V loads like a well pump, get the **EcoFlow DELTA Pro 3**.
+
+Stores and ads often call these units **solar generators** or **battery generators**. They are the same product: a big battery with a built-in inverter that you charge from the wall, a car or solar panels, so every pick below works as a solar generator when you add panels.
 
 > **How we chose:** we compared manufacturer specs with independent lab measurements (OutdoorGearLab, Notebookcheck, StorageReview, TechRadar), focusing on usable capacity, output, UPS switchover, recharge speed and expandability. We have not tested these units ourselves yet; hands-on results will be added here as we test them.
 
@@ -69,7 +71,7 @@ Specs and prices from the sources at the bottom of this page. Prices change dail
 
 > **[YOUR TEST]** Even one hands-on test per pick (same fridge, full to empty) turns this page from a roundup into a review. Add photos, a short video and the measured Wh.
 
-## How to choose
+## How to choose a portable power station for home backup
 
 1. **Size it:** add up your essentials with the [power station size calculator](/what-size-power-station-do-i-need/).
 2. **Check output and surge** for motor loads (fridge, pump). See [can a power station run a sump pump](/can-a-power-station-run-a-sump-pump/).
