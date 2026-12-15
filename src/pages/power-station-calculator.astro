@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+import affiliates from '../data/affiliates.json';
+import modelData from '../data/models.json';
+import { SITE } from '../site.config.mjs';
+
+const title = 'Power Station Calculator: What Size Power Station or Solar Generator Do You Need?';
+const description = 'Free power station size calculator: pick your devices and outage length, get the Wh and watts you need and the cheapest power stations that cover it, with a spec table of 11 models.';
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const rows = modelData.models
+  .map((m) => ({ ...m, name: affiliates[m.id]?.name ?? m.id, href: affiliates[m.id]?.url || affiliates[m.id]?.fallback, perWh: m.price / m.wh }))
+  .sort((a, b) => a.wh - b.wh);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Power station size calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  url: new URL('/power-station-calculator/', Astro.site).toString(),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: SITE.name },
+};
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sizing/">Sizing &amp; Runtime</a></nav>
+  <p class="disclosure">Some links on this page are affiliate links: if you buy, we may earn a commission at no cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>
+  <article class="prose">
+    <h1>Power Station Calculator: What Size Do You Need?</h1>
+    <p><strong>Short answer:</strong> tick the devices you want to keep running in an outage, set the hours and days, and the calculator shows the battery capacity (Wh), continuous output (W) and surge you need, plus the cheapest power stations on our list that cover it. It works the same for anything sold as a <strong>solar generator</strong> or <strong>battery generator</strong>.</p>
+    <p>Want the math explained with worked examples? Read <a href="/what-size-power-station-do-i-need/">what size power station do I need</a>. For single appliances, see the guides for a <a href="/how-long-will-a-power-station-run-a-refrigerator/">refrigerator</a>, <a href="/best-power-station-for-cpap/">CPAP</a>, <a href="/can-a-power-station-run-a-sump-pump/">sump pump</a>, <a href="/can-a-power-station-run-a-furnace/">furnace</a> and <a href="/can-a-power-station-run-an-air-conditioner/">air conditioner</a>.</p>
+  </article>
+  <Calculator />
+  <article class="prose">
+    <h2>Power station specs compared</h2>
+    <p>The models the calculator chooses from, smallest to largest. "Usable" is the energy independent labs measured on AC; where nobody measured it, we show a dash and the calculator assumes 85% of the rating. Prices are the last ones we saw and change daily.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Capacity</th><th>Usable (measured)</th><th>Output</th><th>Surge</th><th>240 V</th><th>Expandable</th><th>Solar in</th><th>Weight</th><th>Price seen</th><th>$ per Wh</th></tr></thead>
+        <tbody>
+          {rows.map((m) => (
+            <tr>
+              <td><a class="aff" href={m.href} rel="sponsored nofollow noopener" target="_blank">{m.name}</a><br /><a class="small" href={m.article}>Our notes</a></td>
+              <td>{fmt(m.wh)} Wh</td>
+              <td>{m.usable ? `~${fmt(m.usable)} Wh` : '—'}</td>
+              <td>{fmt(m.watts)} W</td>
+              <td>{m.surge ? `${fmt(m.surge)} W` : '—'}</td>
+              <td>{m.v240 ? 'Yes' : 'No'}</td>
+              <td>{m.expandTo === true ? 'Yes' : m.expandTo ? `To ${fmt(m.expandTo)} Wh` : 'No'}</td>
+              <td>{m.solar ? `${fmt(m.solar)} W` : '—'}</td>
+              <td>{m.lb ? `${m.lb} lb` : '—'}</td>
+              <td>${fmt(m.price)}</td>
+              <td>${m.perWh.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Every figure comes from the linked review or comparison on this site, which lists its sources. A dash means we didn't find a reliable published figure.</p>
+    <h2>How the calculator works</h2>
+    <ul>
+      <li><strong>Capacity</strong> = sum of (average watts × hours) × days ÷ 0.85. The 0.85 covers the energy a power station loses converting battery power to household AC.</li>
+      <li><strong>Output</strong> = everything that can run at the same time × 1.2, so the inverter isn't running at its limit.</li>
+      <li><strong>Surge</strong> = the largest motor start (fridge, pump, AC compressor). Motors can briefly draw 2–3 times their running watts.</li>
+      <li><strong>Solar</strong> subtracts panel watts × 4 sun-hours × 0.75 per day. Real output depends on season, weather and panel angle.</li>
+    </ul>
+    <p>Device defaults are typical values from our guides. A plug-in watt meter (about $20) on your own fridge or CPAP gives a better number than any table.</p>
+  </article>
+</Base>

@@ -17,6 +17,8 @@ last_checked: 2026-12-15
 
 The same math works for anything sold as a **solar generator** or **battery generator**: they are power stations under another name.
 
+Prefer a full-page tool with model picks and a spec table? Use the [power station calculator](/power-station-calculator/).
+
 > **[CALCULATOR EMBED]** Interactive version: pick your devices, hours and outage length, and the calculator recommends a capacity and output. (Build spec at the end of this article.)
 
 ## The two numbers that matter

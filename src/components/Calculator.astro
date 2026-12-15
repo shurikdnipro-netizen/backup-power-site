@@ -1,5 +1,7 @@
 ---
 import affiliates from '../data/affiliates.json';
+import modelData from '../data/models.json';
+const models = modelData.models;
 const links = Object.fromEntries(
   Object.entries(affiliates).filter(([k]) => !k.startsWith('_')).map(([k, v]: any) => [k, { name: v.name, href: v.url || v.fallback }])
 );
@@ -17,9 +19,9 @@ const links = Object.fromEntries(
     <label class="chk"><input id="calc-240" type="checkbox" /> I need 240 V (well pump, some large appliances)</label>
   </div>
   <div id="calc-result" class="calc-result" aria-live="polite"></div>
-  <p class="small">Math: capacity = Σ(watts × hours) × days ÷ 0.85, minus solar (watts × 4 sun-hours × 0.75 per day). Output = everything that can run at once × 1.2. Surge = biggest motor start.</p>
+  <p class="small">Prices are the last ones we saw, not live; the buttons show today's price. Math: capacity = Σ(watts × hours) × days ÷ 0.85, minus solar (watts × 4 sun-hours × 0.75 per day). Output = everything that can run at once × 1.2. Surge = biggest motor start.</p>
 </section>
-<script is:inline define:vars={{ links }}>
+<script is:inline define:vars={{ links, models }}>
 (function () {
   const devices = [
     { id: 'fridge', name: 'Refrigerator (newer, Energy Star)', avg: 70, draw: 150, surge: 1200, hours: 24, on: true },
@@ -30,6 +32,12 @@ const links = Object.fromEntries(
     { id: 'laptop', name: 'Laptop', avg: 55, draw: 55, surge: 0, hours: 6, on: false },
     { id: 'cpap', name: 'CPAP (measure yours; 65 W is worst case for AirSense 11)', avg: 40, draw: 65, surge: 0, hours: 8, on: false },
     { id: 'sump', name: 'Sump pump 1/3 hp (hours = pump-on time)', avg: 800, draw: 800, surge: 2400, hours: 2, on: false },
+    { id: 'furnace', name: 'Gas furnace blower (hours = blower-on time)', avg: 300, draw: 600, surge: 1200, hours: 8, on: false },
+    { id: 'window-ac', name: 'Window AC 5,000–6,000 BTU', avg: 500, draw: 550, surge: 1000, hours: 4, on: false },
+    { id: 'space-heater', name: 'Space heater on low', avg: 750, draw: 750, surge: 0, hours: 2, on: false },
+    { id: 'microwave', name: 'Microwave (standard)', avg: 1500, draw: 1500, surge: 0, hours: 0.25, on: false },
+    { id: 'tv', name: 'TV (LED, 50 in)', avg: 100, draw: 100, surge: 0, hours: 4, on: false },
+    { id: 'oxygen', name: 'Oxygen concentrator, 5 L home unit', avg: 300, draw: 350, surge: 0, hours: 24, on: false },
     { id: 'custom', name: 'Other device', avg: 0, draw: 0, surge: 0, hours: 0, on: false, custom: true },
   ];
   const mount = document.getElementById('calculator-mount');
@@ -65,11 +73,13 @@ const links = Object.fromEntries(
     const capacity = Math.max(0, (daily * days) / 0.85 - solarDaily * days);
     const output = on.reduce((s, d) => s + d.draw, 0) * 1.2;
     const surge = Math.max(0, ...on.map((d) => d.surge));
-    let picks, cls;
-    if (need240 || capacity > 4096) { cls = need240 && capacity <= 4096 ? '4 kWh class with 240 V output' : 'Large expandable system (4 kWh+ with extra batteries) or a home battery'; picks = ['ecoflow-delta-pro-3', 'anker-solix-f3800']; }
-    else if (capacity > 2042) { cls = '4 kWh class'; picks = ['anker-solix-f3800', 'ecoflow-delta-pro-3']; }
-    else if (capacity > 1024) { cls = '2 kWh class'; picks = ['jackery-explorer-2000-v2', 'ecoflow-delta-3-plus']; }
-    else { cls = '1 kWh class'; picks = ['anker-solix-c1000-gen2', 'ecoflow-delta-3-plus']; }
+    const usable = (m) => m.usable || m.wh * 0.85;
+    const fits = models.filter((m) => links[m.id] && m.watts >= output && (!need240 || m.v240) && (m.surge ? m.surge >= surge : m.watts >= surge));
+    const byFit = fits.filter((m) => usable(m) >= capacity * 0.85).sort((x, y) => x.price - y.price);
+    const grow = models.filter((m) => links[m.id] && m.expandTo && m.watts >= output && (!need240 || m.v240) && (m.expandTo === true || m.expandTo >= capacity)).sort((x, y) => x.price - y.price);
+    let picks = byFit.slice(0, 3);
+    let cls = picks.length ? 'Cheapest models that cover this on one charge' : '';
+    if (!picks.length && grow.length) { picks = grow.slice(0, 2); cls = 'No single battery covers this; these systems can be expanded with extra batteries'; }
     const res = document.getElementById('calc-result');
     if (!on.length) { res.innerHTML = '<p>Tick at least one device.</p>'; return; }
     res.innerHTML =
@@ -77,8 +87,7 @@ const links = Object.fromEntries(
       '<div><span>' + fmt(capacity) + ' Wh</span>capacity you need</div>' +
       '<div><span>' + fmt(output) + ' W</span>continuous output</div>' +
       '<div><span>' + (surge ? fmt(surge) + ' W' : '—') + '</span>surge for motors</div></div>' +
-      '<p><strong>Recommended size:</strong> ' + cls + '.</p>' +
-      '<p>Models that fit: ' + picks.map(a).join(' ') + '</p>' +
+      (picks.length ? '<p><strong>' + cls + ':</strong></p><ul class="calc-picks">' + picks.map((m) => '<li>' + a(m.id) + ' <span class="small">' + fmt(m.wh) + ' Wh, ~' + fmt(usable(m)) + ' Wh usable, ' + fmt(m.watts) + ' W' + (m.v240 ? ', 240 V' : '') + ', seen at $' + fmt(m.price) + ' · <a href="' + m.article + '">details</a></span></li>').join('') + '</ul>' : '<p>No power station on our list covers this. Look at a generator or a home battery.</p>') +
       (capacity > 4096 ? '<p class="small">That much energy usually means an expandable system, a generator, or a home battery. See <a href="/whole-home-battery-backup-cost/">whole-home backup cost</a>.</p>' : '');
   }
   calc();
