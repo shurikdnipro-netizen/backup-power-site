@@ -15,6 +15,8 @@ last_checked: 2026-12-15
 
 **Short answer:** yes, in most cases. A power station charges from any solar panel if three numbers fit: the panel's **open-circuit voltage (Voc)** stays under the station's maximum input voltage, the **current** stays within its limit, and the **watts** don't exceed its solar maximum. Then you only need the right cable: **MC4 to DC8020** for current Jackery models and **MC4 to XT60** for EcoFlow (and most Anker SOLIX models). Jackery says it doesn't guarantee third-party panels, so check the numbers below before you connect ([Jackery](https://www.jackery.com/blogs/jackery-faqs/can-third-party-solar-panels-be-used-with-jackery-power-stations)).
 
+**Check your exact combo:** use the [solar panel compatibility calculator](/solar-panel-compatibility-calculator/). Pick your station and panel (or type in your panel's label specs) and it checks voltage, current and the adapter you need.
+
 ## Solar input limits by model
 
 | Power station | Solar connector | Voltage range | Max current | Max solar watts |

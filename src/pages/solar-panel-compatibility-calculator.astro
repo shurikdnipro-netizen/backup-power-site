@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import solar from '../data/solar.json';
+import affiliates from '../data/affiliates.json';
+import { SITE } from '../site.config.mjs';
+
+const title = 'Solar Panel Compatibility Calculator: Will This Panel Work With My Power Station?';
+const description = 'Pick your power station and solar panel (Jackery, EcoFlow, Anker, Bluetti, Renogy, BougeRV or your own specs) and see if they are compatible, how to wire them and which adapter to buy.';
+const stations = solar.stations.map((s) => ({ ...s, href: affiliates[s.id] ? (affiliates[s.id].url || affiliates[s.id].fallback) : null }));
+const panels = solar.panels;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Solar panel compatibility calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  url: new URL('/solar-panel-compatibility-calculator/', Astro.site).toString(),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: SITE.name },
+};
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sizing/">Sizing &amp; Runtime</a></nav>
+  <article class="prose">
+    <h1>Solar Panel Compatibility Calculator</h1>
+    <p><strong>Short answer:</strong> pick your power station and your panel, how many panels and how you'll wire them. The calculator checks the three numbers that matter (voltage, current and watts), adds a cold-weather voltage margin, and tells you which adapter cable you need. It works with other brands' panels like Renogy and BougeRV, or with your own panel's label specs.</p>
+  </article>
+  <section class="calc" aria-labelledby="sp-title">
+    <h2 id="sp-title">Will this panel work with my power station?</h2>
+    <div class="calc-opts">
+      <label>Power station
+        <select id="sp-station">{stations.map((s) => <option value={s.id}>{s.name}</option>)}</select>
+      </label>
+      <label>Solar panel
+        <select id="sp-panel">{panels.map((p) => <option value={p.id}>{p.name}</option>)}<option value="custom">Other panel (enter label specs)</option></select>
+      </label>
+    </div>
+    <div id="sp-custom" class="calc-opts" hidden>
+      <label>Rated W <input id="c-w" type="number" min="1" value="100" /></label>
+      <label>Voc (V) <input id="c-voc" type="number" min="1" step="0.1" value="22" /></label>
+      <label>Vmp (V) <input id="c-vmp" type="number" min="1" step="0.1" value="18" /></label>
+      <label>Imp (A) <input id="c-imp" type="number" min="0.1" step="0.1" value="5.5" /></label>
+      <label>Plug <select id="c-conn"><option>MC4</option><option>XT60</option><option>DC8020</option><option>DC7909</option><option>Anderson</option></select></label>
+    </div>
+    <div class="calc-opts">
+      <label>Number of panels <input id="sp-n" type="number" min="1" max="6" step="1" value="1" /></label>
+      <label>Wiring <select id="sp-wiring"><option value="parallel">Parallel</option><option value="series">Series</option></select></label>
+      <label>Coldest morning where you'll use it (°F) <input id="sp-temp" type="number" step="5" value="20" /></label>
+    </div>
+    <div id="sp-result" class="calc-result" aria-live="polite"></div>
+    <p class="small">Rules used: series adds voltage, parallel adds current. Voc rises about 0.3% per °C below 77°F (25°C), a typical value for mono panels; your panel's datasheet may list its own temperature coefficient. Real-world solar output is estimated at 75% of the smaller of panel watts and the station's limit. Always confirm with your station's manual.</p>
+  </section>
+  <article class="prose">
+    <h2>Specs used by the calculator</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Power station</th><th>Solar plug</th><th>Voltage range</th><th>Max current</th><th>Max solar</th></tr></thead>
+      <tbody>{stations.map((s) => <tr><td><a href={s.src}>{s.name}</a></td><td>{s.connector ?? '—'}</td><td>{s.vmin}–{s.vmax} V</td><td>{s.amax ? `${s.amax} A` : '—'}</td><td>{s.wmax ? `${s.wmax} W` : '—'}</td></tr>)}</tbody>
+    </table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Panel</th><th>Rated</th><th>Voc</th><th>Vmp</th><th>Imp</th><th>Plug</th></tr></thead>
+      <tbody>{panels.map((p) => <tr><td><a href={p.src}>{p.name}</a></td><td>{p.w} W</td><td>{p.voc} V</td><td>{p.vmp} V</td><td>{p.imp} A</td><td>{p.connector}</td></tr>)}</tbody>
+    </table></div>
+    <p class="small">Each name links to the page the figures come from. A dash means the maker doesn't publish it; check your manual.</p>
+    <h2>Learn more</h2>
+    <ul>
+      <li><a href="/third-party-solar-panels-power-station/">Can you use third-party solar panels with your power station?</a></li>
+      <li><a href="/how-many-solar-panels-to-charge-a-power-station/">How many solar panels do you need to charge a power station?</a></li>
+      <li><a href="/power-station-calculator/">Power station size calculator</a></li>
+    </ul>
+  </article>
+  <script is:inline define:vars={{ stations, panels }}>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => parseFloat($(id).value) || 0;
+    function panel() {
+      const id = $('sp-panel').value;
+      $('sp-custom').hidden = id !== 'custom';
+      if (id !== 'custom') return panels.find((p) => p.id === id);
+      return { name: 'your panel', w: num('c-w'), voc: num('c-voc'), vmp: num('c-vmp'), imp: num('c-imp'), connector: $('c-conn').value };
+    }
+    function plugs(p) { return p.connector.match(/MC4|XT60|DC8020|DC7909|DC5521|Anderson/g) || []; }
+    function run() {
+      const s = stations.find((x) => x.id === $('sp-station').value);
+      const p = panel();
+      const n = Math.max(1, Math.round(num('sp-n')));
+      const series = $('sp-wiring').value === 'series' && n > 1;
+      const tC = (num('sp-temp') - 32) * 5 / 9;
+      const vocArr = p.voc * (series ? n : 1);
+      const vocCold = vocArr * (1 + Math.max(0, 25 - tC) * 0.003);
+      const vmpArr = p.vmp * (series ? n : 1);
+      const impArr = p.imp * (series ? 1 : n);
+      const wArr = p.w * n;
+      const aLimit = s.lowV && vmpArr <= s.lowV ? s.lowA : s.amax;
+      const out = []; let verdict = 'ok';
+      const fail = (t) => { verdict = 'fail'; out.push('<li class="bad">✗ ' + t + '</li>'); };
+      const warn = (t) => { if (verdict === 'ok') verdict = 'warn'; out.push('<li class="warn">! ' + t + '</li>'); };
+      const good = (t) => out.push('<li class="good">✓ ' + t + '</li>');
+      if (vocArr > s.vmax) fail('Voltage too high: ' + vocArr.toFixed(1) + ' V at 77°F (about ' + vocCold.toFixed(1) + ' V on a cold morning) vs the ' + s.vmax + ' V maximum. This can damage the station.' + (series ? ' Wire the panels in parallel instead.' : ''));
+      else if (vocCold > s.vmax) warn('Voltage is within spec at 77°F (' + vocArr.toFixed(1) + ' V) but can reach about ' + vocCold.toFixed(1) + ' V on a cold morning, above the ' + s.vmax + ' V maximum. Check the manual, and avoid connecting at sunrise in freezing weather.' + (series ? ' Parallel wiring removes the risk.' : ''));
+      else if (vocCold > s.vmax * 0.9) { warn('Voltage is close to the limit: about ' + vocCold.toFixed(1) + ' V on a cold morning vs ' + s.vmax + ' V maximum. It should work, but leave it there only if your coldest mornings are no colder than you entered.'); }
+      else good('Voltage OK: about ' + vocCold.toFixed(1) + ' V on a cold morning vs ' + s.vmax + ' V maximum.');
+      if (vmpArr < s.vmin) fail('Voltage too low: about ' + vmpArr.toFixed(1) + ' V working voltage vs the ' + s.vmin + ' V minimum. It will charge poorly or not at all.' + (!series && n > 1 ? ' Try series wiring.' : ''));
+      if (aLimit) {
+        if (impArr > aLimit) warn('Current above the input limit: ' + impArr.toFixed(1) + ' A vs ' + aLimit + ' A at this voltage. The charger caps the current, so you lose some power. Check your manual: some makers also list a short-circuit current limit.');
+        else good('Current OK: ' + impArr.toFixed(1) + ' A vs ' + aLimit + ' A limit.');
+      } else out.push('<li>? ' + s.name + ' has no published current limit we could find; check the manual.</li>');
+      let est = Math.min(wArr, vmpArr * (aLimit ? Math.min(impArr, aLimit) : impArr));
+      if (s.wmax && wArr > s.wmax) { est = Math.min(est, s.wmax); out.push('<li>Panels total ' + wArr + ' W; the station takes up to ' + s.wmax + ' W, so extra panels only help in weak sun.</li>'); }
+      // adapter
+      const pp = plugs(p); let adapter;
+      if (!s.connector) adapter = 'Check the ' + s.name + ' manual for its solar plug, then get a ' + (pp[0] || 'panel') + '-to-station adapter.';
+      else if (pp.includes(s.connector)) adapter = 'Plugs straight in using the panel\'s ' + s.connector + ' output.';
+      else adapter = 'Use a <strong>' + (pp.includes('MC4') ? 'MC4' : (pp[0] || 'panel plug')) + ' to ' + s.connector + '</strong> adapter cable.';
+      if (n > 1) adapter += series ? ' For series wiring you need panels with MC4 leads: plug each panel\'s + into the next panel\'s −, then use one adapter cable.' : ' For parallel wiring use an MC4 Y-branch (or the brand\'s parallel cable), then one adapter cable.';
+      const head = verdict === 'fail' ? '<p class="verdict bad"><strong>Not compatible as wired.</strong></p>' : verdict === 'warn' ? '<p class="verdict warn"><strong>Works, with a caveat.</strong></p>' : '<p class="verdict good"><strong>Compatible.</strong></p>';
+      $('sp-result').innerHTML = head + '<ul class="sp-list">' + out.join('') + '</ul>' +
+        (verdict !== 'fail' ? '<p><strong>Expected solar input:</strong> about ' + Math.round(est * 0.75) + ' W in good sun (up to ' + Math.round(est) + ' W at best).</p>' : '') +
+        '<p><strong>Cable:</strong> ' + adapter + '</p>' + (s.note ? '<p class="small">' + s.note + '</p>' : '');
+    }
+    ['sp-station', 'sp-panel', 'sp-n', 'sp-wiring', 'sp-temp', 'c-w', 'c-voc', 'c-vmp', 'c-imp', 'c-conn'].forEach((id) => $(id).addEventListener('input', run));
+    run();
+  })();
+  </script>
+</Base>
