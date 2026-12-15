@@ -72,6 +72,8 @@ Match solar to your **daily use**, not just the battery size. If essentials use 
 3. **Don't put panels where storm debris will fly.** Set them up after the storm passes.
 4. **Charge to 100% before the storm** from the grid; solar is for keeping up afterward. See the [hurricane checklist](/hurricane-power-outage-checklist/) and [winter storm checklist](/winter-storm-power-outage-checklist/).
 
+Using panels from another brand? Check voltage and adapters in [third-party solar panels with a power station](/third-party-solar-panels-power-station/).
+
 ## FAQ
 
 **Is a "solar generator" different from a power station?**
