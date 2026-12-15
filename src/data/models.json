@@ -195,6 +195,36 @@
    "price": 5799,
    "chem": "LiFePO4",
    "article": "/best-whole-house-battery-backup/"
+  },
+  {
+   "id": "bluetti-ac180",
+   "wh": 1152,
+   "usable": 950,
+   "watts": 1800,
+   "surge": 2700,
+   "v240": false,
+   "expandTo": true,
+   "solar": 500,
+   "ups": 20,
+   "lb": 35.3,
+   "price": 799,
+   "chem": "LiFePO4",
+   "article": "/bluetti-ac180-review/"
+  },
+  {
+   "id": "ecoflow-delta-3-max-plus",
+   "wh": 2048,
+   "usable": 1640,
+   "watts": 3000,
+   "surge": 6000,
+   "v240": false,
+   "expandTo": 10000,
+   "solar": 1000,
+   "ups": 8,
+   "lb": 48.7,
+   "price": 1099,
+   "chem": "LiFePO4",
+   "article": "/ecoflow-vs-bluetti/"
   }
  ]
 }

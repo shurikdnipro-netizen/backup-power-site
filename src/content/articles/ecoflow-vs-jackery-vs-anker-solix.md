@@ -96,6 +96,8 @@ Price per Wh = price seen ÷ rated capacity. Sales change it daily, so check the
 - **Weaknesses:** heavier than rivals (the Elite 200 V2 is about 53 lb), a slower 15 ms UPS switchover, and no expansion on that model.
 - **Best for:** value buyers who want 2 kWh for home backup and will leave the unit in one place.
 
+Head-to-heads with Bluetti: [EcoFlow vs Bluetti](/ecoflow-vs-bluetti/) and [Jackery vs Bluetti](/jackery-vs-bluetti/).
+
 ## Warranty and support
 
 Check the current warranty on the product page before buying. As examples from reviews: EcoFlow DELTA Pro 3 lists 5 years ([OutdoorGearLab](https://www.outdoorgearlab.com/reviews/camping-and-hiking/power-station/ecoflow-delta-pro-3)); the Jackery Explorer 2000 v2 test listed 2 years ([OutdoorGearLab](https://www.outdoorgearlab.com/reviews/camping-and-hiking/power-station/jackery-explorer-2000-v2)). Warranty terms change and can depend on where you buy, so confirm before checkout.

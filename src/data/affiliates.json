@@ -12,5 +12,7 @@
   "bluetti-elite-200-v2": {"name": "Bluetti Elite 200 V2", "brand": "Bluetti", "program": "Bluetti (apply) or Amazon", "url": "", "fallback": "https://www.bluettipower.com/"},
   "ecoflow-river-3-plus": {"name": "EcoFlow RIVER 3 Plus", "brand": "EcoFlow", "program": "EcoFlow (CJ / Awin / Impact)", "url": "", "fallback": "https://us.ecoflow.com/"},
   "ecoflow-delta-pro-ultra": {"name": "EcoFlow DELTA Pro Ultra", "brand": "EcoFlow", "program": "EcoFlow (CJ / Awin / Impact)", "url": "", "fallback": "https://us.ecoflow.com/"},
-  "jackery-explorer-5000-plus": {"name": "Jackery Explorer 5000 Plus", "brand": "Jackery", "program": "Jackery (Impact / Awin / CJ / AvantLink)", "url": "", "fallback": "https://www.jackery.com/"}
+  "jackery-explorer-5000-plus": {"name": "Jackery Explorer 5000 Plus", "brand": "Jackery", "program": "Jackery (Impact / Awin / CJ / AvantLink)", "url": "", "fallback": "https://www.jackery.com/"},
+  "bluetti-ac180": {"name": "Bluetti AC180", "brand": "Bluetti", "program": "Bluetti (apply) or Amazon", "url": "", "fallback": "https://www.bluettipower.com/"},
+  "ecoflow-delta-3-max-plus": {"name": "EcoFlow DELTA 3 Max Plus", "brand": "EcoFlow", "program": "EcoFlow (CJ / Awin / Impact)", "url": "", "fallback": "https://us.ecoflow.com/"}
 }

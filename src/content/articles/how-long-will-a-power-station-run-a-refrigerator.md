@@ -66,6 +66,8 @@ So for a normal kitchen fridge, startup is rarely the problem. Capacity is.
 
 Not sure? Use the [power station size calculator](/what-size-power-station-do-i-need/).
 
+Ready to buy? See our picks in [best power station for a refrigerator and freezer](/best-power-station-for-refrigerator/).
+
 ## FAQ
 
 **Can a 500 Wh power station run a refrigerator?**
