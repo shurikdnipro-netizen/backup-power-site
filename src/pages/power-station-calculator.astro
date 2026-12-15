@@ -6,7 +6,7 @@ import modelData from '../data/models.json';
 import { SITE } from '../site.config.mjs';
 
 const title = 'Power Station Calculator: What Size Power Station or Solar Generator Do You Need?';
-const description = 'Free power station size calculator: pick your devices and outage length, get the Wh and watts you need and the cheapest power stations that cover it, with a spec table of 11 models.';
+const description = 'Free power station size calculator: pick your devices and outage length, get the Wh and watts you need and the cheapest power stations that cover it, with a spec table of the models we cover.';
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const rows = modelData.models
   .map((m) => ({ ...m, name: affiliates[m.id]?.name ?? m.id, href: affiliates[m.id]?.url || affiliates[m.id]?.fallback, perWh: m.price / m.wh }))

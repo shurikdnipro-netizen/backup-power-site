@@ -71,6 +71,8 @@ Specs and prices from the sources at the bottom of this page. Prices change dail
 
 > **[YOUR TEST]** Even one hands-on test per pick (same fridge, full to empty) turns this page from a roundup into a review. Add photos, a short video and the measured Wh.
 
+Need to power your main circuits, not just a few devices? See [best whole house battery backup](/best-whole-house-battery-backup/). Single-model reviews: [EcoFlow DELTA 3 Plus](/ecoflow-delta-3-plus-review/), [Jackery Explorer 1000 v2](/jackery-explorer-1000-v2-review/).
+
 ## How to choose a portable power station for home backup
 
 1. **Size it:** add up your essentials with the [power station size calculator](/what-size-power-station-do-i-need/).
